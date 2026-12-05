@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"regexp"
 	"strings"
 	"sync"
 	"testing"
@@ -16,7 +17,7 @@ import (
 var testKey = []byte("0123456789abcdef-test-key")
 
 // newTestStore needs a PostgreSQL (AUDIT_TEST_POSTGRES_URL, for example the one of db-migration's docker compose).
-// The tables come from the real migration V88, created in a schema of their own.
+// The tables come from the real baseline of the audit database (db-migration/migrations/audit), created in a schema of their own.
 func newTestStore(t *testing.T) *Store {
 	t.Helper()
 	url := os.Getenv("AUDIT_TEST_POSTGRES_URL")
@@ -29,10 +30,14 @@ func newTestStore(t *testing.T) *Store {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sql, err := os.ReadFile("../../../db-migration/migrations/sql/V88__audit.sql")
+	baseline, err := os.ReadFile("../../../db-migration/migrations/audit/V1__baseline.sql")
 	if err != nil {
 		t.Fatal(err)
 	}
+	// the baseline is a pg_dump of schema public (names qualified, search_path pinned to public in the partition
+	// functions): the test schema takes its place
+	sql := strings.NewReplacer("public.", schema+".", "'public', 'pg_temp'", schema+", pg_temp").Replace(string(baseline))
+	sql = regexp.MustCompile(`(?m)^SELECT pg_catalog\.set_config\('search_path'.*$`).ReplaceAllString(sql, "")
 	if _, err := admin.Exec(ctx, "CREATE SCHEMA "+schema); err != nil {
 		t.Fatal(err)
 	}
@@ -49,7 +54,7 @@ func newTestStore(t *testing.T) *Store {
 		t.Fatal(err)
 	}
 	t.Cleanup(st.Close)
-	if _, err := st.pool.Exec(ctx, string(sql)); err != nil {
+	if _, err := st.pool.Exec(ctx, sql); err != nil {
 		t.Fatal(err)
 	}
 	return st

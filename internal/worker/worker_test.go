@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/huponx/audit/internal/blob"
 	"os"
+	"regexp"
 	"strings"
 	"sync"
 	"testing"
@@ -30,10 +31,14 @@ func newStore(t *testing.T) *store.Store {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sql, err := os.ReadFile("../../../db-migration/migrations/sql/V88__audit.sql")
+	baseline, err := os.ReadFile("../../../db-migration/migrations/audit/V1__baseline.sql")
 	if err != nil {
 		t.Fatal(err)
 	}
+	// the baseline is a pg_dump of schema public (names qualified, search_path pinned to public in the partition
+	// functions): the test schema takes its place
+	sql := strings.NewReplacer("public.", schema+".", "'public', 'pg_temp'", schema+", pg_temp").Replace(string(baseline))
+	sql = regexp.MustCompile(`(?m)^SELECT pg_catalog\.set_config\('search_path'.*$`).ReplaceAllString(sql, "")
 	if _, err := adm.Exec(ctx, "CREATE SCHEMA "+schema); err != nil {
 		t.Fatal(err)
 	}
