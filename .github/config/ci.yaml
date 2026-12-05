@@ -1,0 +1,49 @@
+apps:
+  - name: audit
+    language: go
+    cicd:
+      jobs:
+        containerize-and-package:
+          image-name: audit
+          dockerfile-path: build/audit/Dockerfile
+          chart-path: charts/audit
+          image-tag-paths:
+            - .application.deployment.container.image.tag
+          trivy:
+            severity: "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL"
+            ignore-unfixed: true
+            exit-code: 0   # report only: the CVEs are listed in the PR comment, the build does not fail
+  - name: audit-worker
+    language: go
+    cicd:
+      jobs:
+        containerize-and-package:
+          image-name: audit-worker
+          dockerfile-path: build/audit-worker/Dockerfile
+          chart-path: charts/audit-worker
+          image-tag-paths:
+            - .application.deployment.container.image.tag
+          trivy:
+            severity: "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL"
+            ignore-unfixed: true
+            exit-code: 0   # report only: the CVEs are listed in the PR comment, the build does not fail
+global:
+  deploy:
+    repo: huponx/mm-deploy
+    base-branch: main
+    file: "applications/{env}/{app}.yaml"
+    set:
+      - .spec.source.targetRevision
+  environments:
+    dev:
+      workflows: [main]
+      enabled: false
+      labels: [automerge]
+    staging:
+      workflows: [staging]
+      enabled: false
+      labels: [automerge]
+    production:
+      workflows: [production]
+      enabled: true
+      labels: [automerge]

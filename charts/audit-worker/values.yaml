@@ -1,0 +1,73 @@
+# Values of the go-application chart live under `application:` (alias of the dependency).
+# image.tag is written at release time (update-deployment-values); the default only keeps `helm template` working.
+application:
+  # Grafana Alloy scrapes /metrics of METRICS_ADDR (:9100); alerts and dashboards live in the mm-monitoring repository.
+  metrics:
+    enabled: true
+  deployment:
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 65532
+      runAsGroup: 65532
+    volumes:
+      # How the worker proves itself to courier (export-ready mails, alerts): a projected ServiceAccount token for the
+      # audience courier, which courier checks with a TokenReview; the caller is listed in COURIER_AUTH_ALLOWED.
+      - name: courier-token
+        projected:
+          sources:
+            - serviceAccountToken:
+                audience: courier
+                expirationSeconds: 3600
+                path: token
+    container:
+      image:
+        repository: huponx/audit-worker
+        tag: "0.0.0"
+      # Probes only: the worker exposes /healthz and /readyz, no gRPC.
+      port: 8081
+      volumeMounts:
+        - name: courier-token
+          mountPath: /var/run/secrets/courier
+          readOnly: true
+      # config.data below becomes the ConfigMap <name>-env-vars, loaded as environment variables.
+      envFrom:
+        - configMapRef:
+            name: '{{ include "common.name" . }}-env-vars'
+      startupProbe:
+        httpGet:
+          path: /healthz
+          port: 8081
+        failureThreshold: 30
+        periodSeconds: 2
+      livenessProbe:
+        httpGet:
+          path: /healthz
+          port: 8081
+        periodSeconds: 20
+      readinessProbe:
+        httpGet:
+          path: /readyz
+          port: 8081
+        periodSeconds: 10
+      resources:
+        limits:
+          cpu: 500m
+          memory: 384Mi
+        requests:
+          cpu: 50m
+          memory: 96Mi
+  service:
+    enabled: false
+  config:
+    data:
+      HEALTH_ADDR: ":8081"
+      LOG_ENCODING: json
+      AUDIT_COURIER_TOKEN_FILE: /var/run/secrets/courier/token
+  # Secret values stay out of git: reference existing Secrets (mm-deploy overrides this list). The worker needs POSTGRES_PASSWORD,
+  # REDIS_PASSWORD (if Redis has one) and AUDIT_PSEUDONYM_KEY (the same as the API); POSTGRES_HOST/DB/USER go in
+  # config.data of the Application values.
+  secrets: []
+  autoscaling:
+    enabled: false
+  pdb:
+    enabled: false

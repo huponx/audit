@@ -1,0 +1,15 @@
+application:
+  deployment:
+    replicas: 2
+    container:
+      image:
+        tag: "v2026.08.1-release-e1f4018"
+  ingress:
+    enabled: false
+  secrets:
+    - name: POSTGRES_PASSWORD
+      secretName: audit-db-credentials
+      key: password
+    - name: AUDIT_PSEUDONYM_KEY
+      secretName: audit-pseudonym-key
+      key: key
