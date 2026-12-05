@@ -1,26 +1,26 @@
 apps:
-  - name: courier
+  - name: audit
     language: go
     cicd:
       jobs:
         containerize-and-package:
-          image-name: courier
-          dockerfile-path: build/courier/Dockerfile
-          chart-path: charts/courier
+          image-name: audit
+          dockerfile-path: build/audit/Dockerfile
+          chart-path: charts/audit
           image-tag-paths:
             - .application.deployment.container.image.tag
           trivy:
             severity: "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL"
             ignore-unfixed: true
             exit-code: 0   # report only: the CVEs are listed in the PR comment, the build does not fail
-  - name: courier-worker
+  - name: audit-worker
     language: go
     cicd:
       jobs:
         containerize-and-package:
-          image-name: courier-worker
-          dockerfile-path: build/courier-worker/Dockerfile
-          chart-path: charts/courier-worker
+          image-name: audit-worker
+          dockerfile-path: build/audit-worker/Dockerfile
+          chart-path: charts/audit-worker
           image-tag-paths:
             - .application.deployment.container.image.tag
           trivy:

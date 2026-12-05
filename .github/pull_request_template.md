@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] PR title follows `type(scope): subject`, for example `feat(courier): add retry`
+- [ ] PR title follows `type(scope): subject`, for example `feat(audit): add retention`
 - [ ] `go vet` and `go test ./...` pass
 - [ ] New settings are in `.env.example` and the README table
 - [ ] No secrets, tokens or private keys in the diff
