@@ -9,7 +9,7 @@ Two processes share one module:
 | Process | What it does | Port |
 | --- | --- | --- |
 | `cmd/audit` | the gRPC API (`protos/audit/v1`): ingest, read, retention, exports, alert rules, verify, anonymize | 9090 (local 9098), metrics `METRICS_ADDR` |
-| `cmd/audit-worker` | the Redis Stream consumer (`audit:events`, group `audit`, dead stream), the purge by retention, partitions, the export jobs, the alert evaluator, the hash chain check | health `HEALTH_ADDR` (local 8084) |
+| `cmd/audit-worker` | the Redis Stream consumer (`audit:events`, group `audit`, dead stream), the purge by retention, partitions, the export jobs, the alert evaluator, the hash chain check | health `HEALTH_ADDR` (local 8085) |
 
 Configuration: `.env.example` (every variable, with the defaults). Local stack: `make up` in the workspace root starts
 both (`WITH_AUDIT=0` skips them; the services then run without an audit trail).

@@ -6,8 +6,6 @@ import (
 	"fmt"
 	"regexp"
 	"time"
-
-	"github.com/jackc/pgx/v5"
 )
 
 // Retention is the retention settings. A value is a number of days, 0 keeps for ever.
@@ -201,22 +199,17 @@ func (s *Store) DropEmptyPartitions(ctx context.Context) ([]string, error) {
 		if end.After(cutoff) {
 			continue
 		}
-		var has bool
-		if err := s.pool.QueryRow(ctx, fmt.Sprintf(`SELECT EXISTS (SELECT 1 FROM %s)`, pgIdent(n))).Scan(&has); err != nil {
+		// the function (V95, SECURITY DEFINER) drops it only when it is empty: the user of the worker owns no partition
+		var done bool
+		if err := s.pool.QueryRow(ctx, `SELECT audit_drop_partition($1)`, n).Scan(&done); err != nil {
 			return dropped, err
 		}
-		if has {
-			continue
+		if done {
+			dropped = append(dropped, n)
 		}
-		if _, err := s.pool.Exec(ctx, `DROP TABLE `+pgIdent(n)); err != nil {
-			return dropped, err
-		}
-		dropped = append(dropped, n)
 	}
 	return dropped, nil
 }
-
-func pgIdent(n string) string { return pgx.Identifier{n}.Sanitize() }
 
 // OldestEvent is the time of the oldest stored event (zero when the log is empty), for the metrics of the purge.
 func (s *Store) OldestEvent(ctx context.Context) (time.Time, error) {

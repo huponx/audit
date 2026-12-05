@@ -3,7 +3,7 @@ BIN     ?= bin
 IMAGE_TAG  ?= dev
 IMAGE_REPO ?= ghcr.io/huponx
 # database of `make db` at the repo root (V88 creates the audit tables); the tests create a schema of their own in it
-TEST_DB    ?= postgres://postgres:postgres@localhost:5432/app?sslmode=disable
+TEST_DB    ?= postgres://postgres:postgres@localhost:5432/audit?sslmode=disable
 TEST_REDIS ?= redis://localhost:6379/15
 
 .PHONY: help tidy upgrade outdated test vet build run run-worker docker docker-audit docker-worker clean
