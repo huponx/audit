@@ -1,0 +1,634 @@
+{
+  "access.client_created": {
+    "en": "Client created",
+    "vi": "Đã tạo ứng dụng khách"
+  },
+  "access.client_deleted": {
+    "en": "Client deleted",
+    "vi": "Đã xóa ứng dụng khách"
+  },
+  "access.client_disabled_changed": {
+    "en": "Client enabled or disabled",
+    "vi": "Đã bật/tắt ứng dụng khách"
+  },
+  "access.client_secret_rotated": {
+    "en": "Client secret rotated",
+    "vi": "Đã xoay vòng secret của ứng dụng khách"
+  },
+  "access.client_updated": {
+    "en": "Client updated",
+    "vi": "Đã cập nhật ứng dụng khách"
+  },
+  "access.exchange_policy_changed": {
+    "en": "Exchange policy changed",
+    "vi": "Đã thay đổi chính sách đổi token"
+  },
+  "access.registration_settings_changed": {
+    "en": "Registration settings changed",
+    "vi": "Đã thay đổi cài đặt đăng ký"
+  },
+  "access.role_assigned": {
+    "en": "Role assigned",
+    "vi": "Đã gán vai trò"
+  },
+  "access.role_created": {
+    "en": "Role created",
+    "vi": "Đã tạo vai trò"
+  },
+  "access.role_deleted": {
+    "en": "Role deleted",
+    "vi": "Đã xóa vai trò"
+  },
+  "access.role_permissions_changed": {
+    "en": "Role permissions changed",
+    "vi": "Đã thay đổi quyền của vai trò"
+  },
+  "access.role_revoked": {
+    "en": "Role revoked",
+    "vi": "Đã thu hồi vai trò"
+  },
+  "access.role_updated": {
+    "en": "Role updated",
+    "vi": "Đã cập nhật vai trò"
+  },
+  "audit.alert_rule_changed": {
+    "en": "Alert rule changed",
+    "vi": "Đã thay đổi quy tắc cảnh báo"
+  },
+  "audit.chain_broken": {
+    "en": "Audit chain broken",
+    "vi": "Chuỗi audit bị đứt"
+  },
+  "audit.events_viewed": {
+    "en": "Audit log viewed",
+    "vi": "Đã xem nhật ký audit"
+  },
+  "audit.export_downloaded": {
+    "en": "Export downloaded",
+    "vi": "Đã tải file xuất"
+  },
+  "audit.export_ready": {
+    "en": "Export ready",
+    "vi": "File xuất đã sẵn sàng"
+  },
+  "audit.export_started": {
+    "en": "Export started",
+    "vi": "Đã bắt đầu xuất"
+  },
+  "audit.purge_requested": {
+    "en": "Purge requested",
+    "vi": "Đã yêu cầu dọn dẹp"
+  },
+  "audit.retention_changed": {
+    "en": "Retention changed",
+    "vi": "Đã thay đổi thời gian lưu trữ"
+  },
+  "audit.user_anonymized": {
+    "en": "User anonymized",
+    "vi": "Đã ẩn danh người dùng"
+  },
+  "auth.login": {
+    "en": "Signed in",
+    "vi": "Đã đăng nhập"
+  },
+  "auth.login_failed": {
+    "en": "Failed sign-in",
+    "vi": "Đăng nhập thất bại"
+  },
+  "auth.mfa_disabled": {
+    "en": "Two-step verification disabled",
+    "vi": "Đã tắt xác minh 2 bước"
+  },
+  "auth.mfa_enabled": {
+    "en": "Two-step verification enabled",
+    "vi": "Đã bật xác minh 2 bước"
+  },
+  "auth.mfa_enforced_by_admin": {
+    "en": "Two-step verification enforced by an admin",
+    "vi": "Quản trị viên đã bắt buộc xác minh 2 bước"
+  },
+  "auth.mfa_failed": {
+    "en": "Failed two-step check",
+    "vi": "Xác minh 2 bước thất bại"
+  },
+  "auth.mfa_reset_by_admin": {
+    "en": "Two-step verification reset by an admin",
+    "vi": "Quản trị viên đã đặt lại xác minh 2 bước"
+  },
+  "auth.mfa_set_by_admin": {
+    "en": "Two-step verification set by an admin",
+    "vi": "Quản trị viên đã đặt xác minh 2 bước"
+  },
+  "auth.mfa_verified": {
+    "en": "Two-step check passed",
+    "vi": "Đã xác minh 2 bước"
+  },
+  "auth.other_sessions_revoked": {
+    "en": "Other sessions revoked",
+    "vi": "Đã thu hồi các phiên đăng nhập khác"
+  },
+  "auth.passkey_added": {
+    "en": "Passkey added",
+    "vi": "Đã thêm passkey"
+  },
+  "auth.passkey_deleted": {
+    "en": "Passkey deleted",
+    "vi": "Đã xóa passkey"
+  },
+  "auth.password_changed": {
+    "en": "Password changed",
+    "vi": "Đã thay đổi mật khẩu"
+  },
+  "auth.password_reset_completed": {
+    "en": "Password reset",
+    "vi": "Đã đặt lại mật khẩu"
+  },
+  "auth.password_reset_sent": {
+    "en": "Password reset sent",
+    "vi": "Đã gửi email đặt lại mật khẩu"
+  },
+  "auth.password_set_by_admin": {
+    "en": "Password set by an admin",
+    "vi": "Quản trị viên đã đặt mật khẩu"
+  },
+  "auth.recovery_codes_regenerated": {
+    "en": "Recovery codes regenerated",
+    "vi": "Đã tạo lại mã khôi phục"
+  },
+  "auth.session_revoked": {
+    "en": "Session revoked",
+    "vi": "Đã thu hồi phiên đăng nhập"
+  },
+  "auth.sessions_revoked": {
+    "en": "Sessions revoked",
+    "vi": "Đã thu hồi các phiên đăng nhập"
+  },
+  "auth.token_revoked": {
+    "en": "Token revoked",
+    "vi": "Đã thu hồi token"
+  },
+  "billing.adjustment_reversed": {
+    "en": "Adjustment reversed",
+    "vi": "Đã hoàn lại điều chỉnh"
+  },
+  "billing.bill_adjusted": {
+    "en": "Bill adjusted",
+    "vi": "Đã điều chỉnh hóa đơn"
+  },
+  "billing.bill_cancelled": {
+    "en": "Bill cancelled",
+    "vi": "Đã hủy hóa đơn"
+  },
+  "billing.bill_created": {
+    "en": "Bill created",
+    "vi": "Đã tạo hóa đơn"
+  },
+  "billing.bill_items_changed": {
+    "en": "Bill items changed",
+    "vi": "Đã thay đổi mục hóa đơn"
+  },
+  "billing.bill_owner_transferred": {
+    "en": "Bill owner transferred",
+    "vi": "Đã chuyển giao chủ hóa đơn"
+  },
+  "billing.bill_skipped": {
+    "en": "Bill skipped",
+    "vi": "Đã bỏ qua hóa đơn"
+  },
+  "billing.bill_updated": {
+    "en": "Bill updated",
+    "vi": "Đã cập nhật hóa đơn"
+  },
+  "billing.payment_recorded": {
+    "en": "Payment recorded",
+    "vi": "Đã ghi nhận thanh toán"
+  },
+  "billing.payment_resolved": {
+    "en": "Payment resolved",
+    "vi": "Đã xử lý thanh toán"
+  },
+  "billing.payment_voided": {
+    "en": "Payment voided",
+    "vi": "Đã hủy thanh toán"
+  },
+  "billing.settings_changed": {
+    "en": "Settings changed",
+    "vi": "Đã thay đổi cài đặt"
+  },
+  "billing.template_created": {
+    "en": "Template created",
+    "vi": "Đã tạo mẫu hóa đơn"
+  },
+  "billing.template_ended": {
+    "en": "Template ended",
+    "vi": "Đã kết thúc mẫu hóa đơn"
+  },
+  "billing.template_owner_transferred": {
+    "en": "Template owner transferred",
+    "vi": "Đã chuyển giao chủ mẫu hóa đơn"
+  },
+  "billing.template_paused": {
+    "en": "Template paused",
+    "vi": "Đã tạm dừng mẫu hóa đơn"
+  },
+  "billing.template_resumed": {
+    "en": "Template resumed",
+    "vi": "Đã tiếp tục mẫu hóa đơn"
+  },
+  "billing.template_updated": {
+    "en": "Template updated",
+    "vi": "Đã cập nhật mẫu hóa đơn"
+  },
+  "dictionary.category_created": {
+    "en": "Category created",
+    "vi": "Đã tạo danh mục"
+  },
+  "dictionary.category_deleted": {
+    "en": "Category deleted",
+    "vi": "Đã xóa danh mục"
+  },
+  "dictionary.category_renamed": {
+    "en": "Category renamed",
+    "vi": "Đã đổi tên danh mục"
+  },
+  "dictionary.cleanup_run": {
+    "en": "Cleanup run",
+    "vi": "Đã chạy dọn dẹp"
+  },
+  "dictionary.deck_exported": {
+    "en": "Deck exported",
+    "vi": "Đã xuất bộ thẻ"
+  },
+  "dictionary.deck_link_created": {
+    "en": "Deck link created",
+    "vi": "Đã tạo liên kết bộ thẻ"
+  },
+  "dictionary.export_cancelled": {
+    "en": "Export cancelled",
+    "vi": "Đã hủy file xuất"
+  },
+  "dictionary.export_started": {
+    "en": "Export started",
+    "vi": "Đã bắt đầu file xuất"
+  },
+  "dictionary.exported_words_removed": {
+    "en": "Exported words removed",
+    "vi": "Đã gỡ từ đã xuất"
+  },
+  "dictionary.settings_changed": {
+    "en": "Settings changed",
+    "vi": "Đã thay đổi cài đặt"
+  },
+  "dictionary.user_quota_changed": {
+    "en": "User quota changed",
+    "vi": "Đã thay đổi hạn mức người dùng"
+  },
+  "dictionary.user_storage_recalculated": {
+    "en": "User storage recalculated",
+    "vi": "Đã tính lại dung lượng người dùng"
+  },
+  "dictionary.word_deleted": {
+    "en": "Word deleted",
+    "vi": "Đã xóa từ"
+  },
+  "finance.account_access_changed": {
+    "en": "Account access changed",
+    "vi": "Đã thay đổi quyền truy cập tài khoản"
+  },
+  "finance.account_archived": {
+    "en": "Account archived",
+    "vi": "Đã lưu trữ tài khoản"
+  },
+  "finance.account_balance_adjusted": {
+    "en": "Account balance adjusted",
+    "vi": "Đã điều chỉnh số dư tài khoản"
+  },
+  "finance.account_created": {
+    "en": "Account created",
+    "vi": "Đã tạo tài khoản"
+  },
+  "finance.account_deleted": {
+    "en": "Account deleted",
+    "vi": "Đã xóa tài khoản"
+  },
+  "finance.account_restored": {
+    "en": "Account restored",
+    "vi": "Đã khôi phục tài khoản"
+  },
+  "finance.account_updated": {
+    "en": "Account updated",
+    "vi": "Đã cập nhật tài khoản"
+  },
+  "finance.accounts_moved": {
+    "en": "Accounts moved",
+    "vi": "Đã di chuyển tài khoản"
+  },
+  "finance.budget_cleared": {
+    "en": "Budget cleared",
+    "vi": "Đã xóa ngân sách"
+  },
+  "finance.budget_set": {
+    "en": "Budget set",
+    "vi": "Đã đặt ngân sách"
+  },
+  "finance.category_archived": {
+    "en": "Category archived",
+    "vi": "Đã lưu trữ danh mục"
+  },
+  "finance.category_budget_set": {
+    "en": "Category budget set",
+    "vi": "Đã đặt ngân sách danh mục"
+  },
+  "finance.category_created": {
+    "en": "Category created",
+    "vi": "Đã tạo danh mục"
+  },
+  "finance.category_deleted": {
+    "en": "Category deleted",
+    "vi": "Đã xóa danh mục"
+  },
+  "finance.category_reassigned": {
+    "en": "Category reassigned",
+    "vi": "Đã chuyển danh mục"
+  },
+  "finance.category_restored": {
+    "en": "Category restored",
+    "vi": "Đã khôi phục danh mục"
+  },
+  "finance.category_updated": {
+    "en": "Category updated",
+    "vi": "Đã cập nhật danh mục"
+  },
+  "finance.debt_adjusted": {
+    "en": "Debt adjusted",
+    "vi": "Đã điều chỉnh khoản nợ"
+  },
+  "finance.debt_converted": {
+    "en": "Debt converted to a loan",
+    "vi": "Đã chuyển khoản nợ thành khoản cho vay"
+  },
+  "finance.debt_created": {
+    "en": "Debt created",
+    "vi": "Đã tạo khoản nợ"
+  },
+  "finance.debt_loan_removed": {
+    "en": "Debt loan removed",
+    "vi": "Đã gỡ khoản cho vay"
+  },
+  "finance.debt_payment_recorded": {
+    "en": "Debt payment recorded",
+    "vi": "Đã ghi nhận khoản trả nợ"
+  },
+  "finance.debt_payment_restored": {
+    "en": "Debt payment restored",
+    "vi": "Đã khôi phục khoản trả nợ"
+  },
+  "finance.debt_payment_voided": {
+    "en": "Debt payment voided",
+    "vi": "Đã hủy khoản trả nợ"
+  },
+  "finance.debt_rate_deleted": {
+    "en": "Debt rate deleted",
+    "vi": "Đã xóa lãi suất khoản nợ"
+  },
+  "finance.debt_rate_set": {
+    "en": "Debt rate set",
+    "vi": "Đã đặt lãi suất khoản nợ"
+  },
+  "finance.debt_restored": {
+    "en": "Debt restored",
+    "vi": "Đã khôi phục khoản nợ"
+  },
+  "finance.debt_updated": {
+    "en": "Debt updated",
+    "vi": "Đã cập nhật khoản nợ"
+  },
+  "finance.debt_voided": {
+    "en": "Debt voided",
+    "vi": "Đã hủy khoản nợ"
+  },
+  "finance.installment_charge_recorded": {
+    "en": "Installment charge recorded",
+    "vi": "Đã ghi nhận khoản thu trả góp"
+  },
+  "finance.installment_charge_undone": {
+    "en": "Installment charge undone",
+    "vi": "Đã hoàn tác khoản thu trả góp"
+  },
+  "finance.installment_marked_charged": {
+    "en": "Installment marked as charged",
+    "vi": "Đã đánh dấu khoản trả góp đã thu"
+  },
+  "finance.installment_payment_recorded": {
+    "en": "Installment payment recorded",
+    "vi": "Đã ghi nhận khoản trả góp"
+  },
+  "finance.installment_payment_undone": {
+    "en": "Installment payment undone",
+    "vi": "Đã hoàn tác khoản trả góp"
+  },
+  "finance.installment_plan_cancelled": {
+    "en": "Installment plan cancelled",
+    "vi": "Đã hủy kế hoạch trả góp"
+  },
+  "finance.installment_plan_created": {
+    "en": "Installment plan created",
+    "vi": "Đã tạo kế hoạch trả góp"
+  },
+  "finance.installment_plan_settled": {
+    "en": "Installment plan settled",
+    "vi": "Đã tất toán kế hoạch trả góp"
+  },
+  "finance.installment_plan_updated": {
+    "en": "Installment plan updated",
+    "vi": "Đã cập nhật kế hoạch trả góp"
+  },
+  "finance.installment_settlement_undone": {
+    "en": "Installment settlement undone",
+    "vi": "Đã hoàn tác tất toán trả góp"
+  },
+  "finance.installment_waived": {
+    "en": "Installment waived",
+    "vi": "Đã miễn khoản trả góp"
+  },
+  "finance.refund_created": {
+    "en": "Refund created",
+    "vi": "Đã tạo hoàn tiền"
+  },
+  "finance.savings_contributed": {
+    "en": "Savings contributed",
+    "vi": "Đã nạp tiền tiết kiệm"
+  },
+  "finance.savings_goal_access_changed": {
+    "en": "Savings goal access changed",
+    "vi": "Đã thay đổi quyền truy cập mục tiêu tiết kiệm"
+  },
+  "finance.savings_goal_archived": {
+    "en": "Savings goal archived",
+    "vi": "Đã lưu trữ mục tiêu tiết kiệm"
+  },
+  "finance.savings_goal_created": {
+    "en": "Savings goal created",
+    "vi": "Đã tạo mục tiêu tiết kiệm"
+  },
+  "finance.savings_goal_reopened": {
+    "en": "Savings goal reopened",
+    "vi": "Đã mở lại mục tiêu tiết kiệm"
+  },
+  "finance.savings_goal_restored": {
+    "en": "Savings goal restored",
+    "vi": "Đã khôi phục mục tiêu tiết kiệm"
+  },
+  "finance.savings_goal_updated": {
+    "en": "Savings goal updated",
+    "vi": "Đã cập nhật mục tiêu tiết kiệm"
+  },
+  "finance.savings_goal_used": {
+    "en": "Savings goal used",
+    "vi": "Đã sử dụng mục tiêu tiết kiệm"
+  },
+  "finance.savings_used": {
+    "en": "Savings used",
+    "vi": "Đã sử dụng tiền tiết kiệm"
+  },
+  "finance.savings_withdrawn": {
+    "en": "Savings withdrawn",
+    "vi": "Đã rút tiền tiết kiệm"
+  },
+  "finance.settings_changed": {
+    "en": "Settings changed",
+    "vi": "Đã thay đổi cài đặt"
+  },
+  "finance.system_category_archived": {
+    "en": "System category archived",
+    "vi": "Đã lưu trữ danh mục hệ thống"
+  },
+  "finance.system_category_restored": {
+    "en": "System category restored",
+    "vi": "Đã khôi phục danh mục hệ thống"
+  },
+  "finance.system_category_saved": {
+    "en": "System category saved",
+    "vi": "Đã lưu danh mục hệ thống"
+  },
+  "finance.transaction_completed": {
+    "en": "Transaction completed",
+    "vi": "Đã hoàn tất giao dịch"
+  },
+  "finance.transaction_created": {
+    "en": "Transaction created",
+    "vi": "Đã tạo giao dịch"
+  },
+  "finance.transaction_deleted": {
+    "en": "Transaction deleted",
+    "vi": "Đã xóa giao dịch"
+  },
+  "finance.transaction_restored": {
+    "en": "Transaction restored",
+    "vi": "Đã khôi phục giao dịch"
+  },
+  "finance.transaction_updated": {
+    "en": "Transaction updated",
+    "vi": "Đã cập nhật giao dịch"
+  },
+  "finance.transfer_created": {
+    "en": "Transfer created",
+    "vi": "Đã tạo chuyển khoản"
+  },
+  "finance.transfer_deleted": {
+    "en": "Transfer deleted",
+    "vi": "Đã xóa chuyển khoản"
+  },
+  "finance.transfer_restored": {
+    "en": "Transfer restored",
+    "vi": "Đã khôi phục chuyển khoản"
+  },
+  "finance.transfer_updated": {
+    "en": "Transfer updated",
+    "vi": "Đã cập nhật chuyển khoản"
+  },
+  "user.approved": {
+    "en": "User approved",
+    "vi": "Đã duyệt người dùng"
+  },
+  "user.created": {
+    "en": "User created",
+    "vi": "Đã tạo người dùng"
+  },
+  "user.deleted": {
+    "en": "User deleted",
+    "vi": "Đã xóa người dùng"
+  },
+  "user.disabled_changed": {
+    "en": "User enabled or disabled",
+    "vi": "Đã bật/tắt người dùng"
+  },
+  "user.registered": {
+    "en": "User registered",
+    "vi": "Đã đăng ký người dùng"
+  },
+  "user.rejected": {
+    "en": "User rejected",
+    "vi": "Đã từ chối người dùng"
+  },
+  "user.updated": {
+    "en": "User updated",
+    "vi": "Đã cập nhật người dùng"
+  },
+  "workspace.created": {
+    "en": "Workspace created",
+    "vi": "Đã tạo workspace"
+  },
+  "workspace.deleted": {
+    "en": "Workspace deleted",
+    "vi": "Đã xóa workspace"
+  },
+  "workspace.invite_accepted": {
+    "en": "Invitation accepted",
+    "vi": "Đã chấp nhận lời mời"
+  },
+  "workspace.invite_created": {
+    "en": "Invitation created",
+    "vi": "Đã tạo lời mời"
+  },
+  "workspace.invite_resent": {
+    "en": "Invitation resent",
+    "vi": "Đã gửi lại lời mời"
+  },
+  "workspace.invite_revoked": {
+    "en": "Invitation revoked",
+    "vi": "Đã thu hồi lời mời"
+  },
+  "workspace.limits_changed": {
+    "en": "Limits changed",
+    "vi": "Đã thay đổi giới hạn"
+  },
+  "workspace.member_left": {
+    "en": "Member left",
+    "vi": "Thành viên đã rời workspace"
+  },
+  "workspace.member_removed": {
+    "en": "Member removed",
+    "vi": "Đã gỡ thành viên"
+  },
+  "workspace.member_role_changed": {
+    "en": "Member role changed",
+    "vi": "Đã thay đổi vai trò thành viên"
+  },
+  "workspace.ownership_transferred": {
+    "en": "Ownership transferred",
+    "vi": "Đã chuyển giao quyền sở hữu"
+  },
+  "workspace.reset": {
+    "en": "Workspace reset",
+    "vi": "Đã đặt lại workspace"
+  },
+  "workspace.updated": {
+    "en": "Workspace updated",
+    "vi": "Đã cập nhật workspace"
+  },
+  "workspace.user_limit_changed": {
+    "en": "User limit changed",
+    "vi": "Đã thay đổi giới hạn người dùng"
+  }
+}
